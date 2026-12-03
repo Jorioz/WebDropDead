@@ -37,3 +37,5 @@
 # Locally installed gems (bundle config path vendor/bundle)
 /vendor/bundle
 /mise.local.toml
+
+/test/
