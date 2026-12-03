@@ -1,0 +1,7 @@
+<% content_for :title, @user.username %>
+
+<h1><%= @user.username %></h1>
+<p><strong>Email:</strong> <%= @user.email %></p>
+<p><strong>Password:</strong> <%= @user.password %></p>
+
+<%= button_to "Log Out", logout_path, method: :delete %>
