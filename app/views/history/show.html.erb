@@ -1,0 +1,13 @@
+<% content_for :title, "Game History" %>
+
+<h1>Game History</h1>
+
+<p>
+  Game <%= @number %>, played by <%= @game.username %>
+  at <%= @game.created_at.localtime.strftime("%Y-%m-%d %H:%M:%S") %>
+</p>
+
+<pre><%= @game.transcript %></pre>
+
+<%= button_to "Go Back", history_path, method: :get %>
+<%= button_to "Exit", logout_path, method: :delete %>

@@ -1,0 +1,33 @@
+<% content_for :title, "Game History" %>
+
+<h1>Game History</h1>
+
+<% if @games.empty? %>
+  <p>No saved games yet.</p>
+<% else %>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Played at</th><th>Players</th><th>Dice</th><th>Sides</th></tr>
+    </thead>
+    <tbody>
+      <% @games.each.with_index(1) do |game, number| %>
+        <tr>
+          <td><%= number %></td>
+          <td><%= game.created_at.localtime.strftime("%Y-%m-%d %H:%M:%S") %></td>
+          <td><%= game.players %></td>
+          <td><%= game.dice %></td>
+          <td><%= game.sides %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <%= form_with url: history_game_path, method: :get do |form| %>
+    <%= form.label :number, "Game ID" %>
+    <%= form.number_field :number, min: 1, max: @games.size, required: true %>
+    <%= form.submit "Submit", name: nil %>
+  <% end %>
+<% end %>
+
+<%= button_to "Go Back", user_path(session[:user_id]), method: :get %>
+<%= button_to "Exit", logout_path, method: :delete %>

@@ -1,0 +1,23 @@
+<% content_for :title, "Play Game" %>
+
+<h1>Play Drop Dead</h1>
+
+<%= form_with url: play_path do |form| %>
+  <div>
+    <%= form.label :players, "Number of players", style: "display: block" %>
+    <%= form.number_field :players, value: @settings["players"], min: 1, required: true %>
+  </div>
+  <div>
+    <%= form.label :sides, "Number of sides on a die", style: "display: block" %>
+    <%= form.number_field :sides, value: @settings["sides"], min: 6, required: true %>
+  </div>
+  <div>
+    <%= form.label :dice, "Number of dice", style: "display: block" %>
+    <%= form.number_field :dice, value: @settings["dice"], min: 2, required: true %>
+  </div>
+  <div>
+    <%= form.submit "Submit" %>
+  </div>
+<% end %>
+
+<%= button_to "Go Back", user_path(session[:user_id]), method: :get %>

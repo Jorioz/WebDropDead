@@ -15,4 +15,8 @@ Rails.application.routes.draw do
   post "login" => "auth#sign_in"
   post "signup" => "auth#sign_up"
   delete "logout" => "auth#logout"
+  get "play" => "game#settings"
+  post "play" => "game#play"
+  get "history" => "history#index"
+  get "history/game" => "history#show"
 end

@@ -1,0 +1,9 @@
+<% content_for :title, "Play Game" %>
+
+<h1>Play Drop Dead</h1>
+
+<pre><%= @transcript %></pre>
+
+<%= button_to "Play Again", play_path %>
+<%= button_to "Change Settings", play_path, method: :get %>
+<%= button_to "Go Back", user_path(session[:user_id]), method: :get %>
