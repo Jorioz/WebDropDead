@@ -1,4 +1,5 @@
 # WebDropDead
+Accessible via: http://cis3260.socs.uoguelph.ca:36115/ with VPN
 ## Setup
 
 ```bash
