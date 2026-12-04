@@ -2,7 +2,7 @@
 
 <h1>Play Drop Dead</h1>
 
-<%= form_with url: play_path do |form| %>
+<%= form_with url: play_path, scope: :settings do |form| %>
   <div>
     <%= form.label :players, "Number of players", style: "display: block" %>
     <%= form.number_field :players, value: @settings["players"], min: 1, required: true %>

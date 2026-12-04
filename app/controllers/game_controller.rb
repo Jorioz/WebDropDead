@@ -6,7 +6,7 @@ class GameController < ApplicationController
   end
 
   def play
-    @settings = params[:players] ? params.permit(:players, :sides, :dice).to_h : session[:settings]
+    @settings = params[:settings] ? params.require(:settings).permit(:players, :sides, :dice).to_h : session[:settings]
     return redirect_to play_path unless @settings
 
     @transcript = DropDead::AutoDropDead.new.play_game(
